@@ -62,6 +62,36 @@ class Auth extends BaseController
         };
     }
 
+    public function register()
+    {
+        if (session()->has('user')) {
+            return $this->redirectBasedOnRole(session('user')['role']);
+        }
+        return view('pages/commons/register');
+    }
+
+    public function registration()
+    {
+        if (!$this->validate([
+            'inputName'     => 'required|min_length[2]|max_length[100]',
+            'inputEmail'    => 'required|valid_email|is_unique[users.email]',
+            'inputPassword' => 'required|min_length[8]',
+        ])) {
+            session()->setFlashdata('notif_error', implode(' ', $this->validator->getErrors()));
+            return redirect()->to(base_url('register'));
+        }
+
+        $this->ApplicationModel->createUser([
+            'name'     => $this->request->getPost('inputName'),
+            'email'    => $this->request->getPost('inputEmail'),
+            'password' => password_hash($this->request->getPost('inputPassword'), PASSWORD_BCRYPT),
+            'role'     => 3, // default: student
+        ]);
+
+        session()->setFlashdata('notif_success', 'Account created! Please log in.');
+        return redirect()->to(base_url('login'));
+    }
+
     public function logout()
     {
         session()->destroy();

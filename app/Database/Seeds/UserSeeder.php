@@ -56,7 +56,7 @@ class UserSeeder extends Seeder
                 'deleted_at' => null,       // NULL = active (not soft-deleted)
             ],
             [
-                'name'       => 'Teacher Cruz',
+                'name'       => 'Teacher',
                 'email'      => 'teacher@school.edu',
                 'password'   => $hash,
                 'role_id'    => $getRoleId('teacher'),

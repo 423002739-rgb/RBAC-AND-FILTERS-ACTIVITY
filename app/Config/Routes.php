@@ -59,6 +59,11 @@ $routes->group('', ['filter' => ['auth', 'admin']], function($routes) {
         $routes->post('create-menu-category', 'Settings::createMenuCategory');
         $routes->post('create-menu', 'Settings::createMenu');
         $routes->post('create-submenu', 'Settings::createSubMenu');
+        // Shortcut lang para mahanap ni CI4 yung bago mong controllers
+$routes->get('admin/users', '\App\Controllers\Admin\UserAdminController::index');
+$routes->post('admin/users/assignRole/(:num)', '\App\Controllers\Admin\UserAdminController::assignRole/$1');
     });
     $routes->get('menu', 'Menu::index');
+});$routes->group('api', ['namespace' => 'App\Controllers\Api'], function($routes) {
+    $routes->get('users', 'UserController::index');
 });

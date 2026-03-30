@@ -41,7 +41,7 @@ class AddRoleIdToUsers extends Migration
                 'type'    => 'DATETIME',
                 'null'    => true,
                 'default' => null,
-                'after'   => 'created_at',  // gawin mong created_at'
+                'after'   => 'created_at',  // gawin mong created_at '
             ],
         ]);
 
