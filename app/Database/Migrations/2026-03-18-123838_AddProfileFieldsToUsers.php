@@ -9,7 +9,7 @@ class AddProfileFieldsToUsers extends Migration
     public function up()
     {
         $fields = [
-            'student_id'    => ['type' => 'VARCHAR', 'constraint' => 20,  'null' => true, 'after' => 'role'],
+            'student_id'    => ['type' => 'VARCHAR', 'constraint' => 20,  'null' => true, 'after' => 'role_id'],
             'course'        => ['type' => 'VARCHAR', 'constraint' => 100, 'null' => true, 'after' => 'student_id'],
             'year_level'    => ['type' => 'TINYINT', 'constraint' => 1,   'null' => true, 'after' => 'course'],
             'section'       => ['type' => 'VARCHAR', 'constraint' => 50,  'null' => true, 'after' => 'year_level'],

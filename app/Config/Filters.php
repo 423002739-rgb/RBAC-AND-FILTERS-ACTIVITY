@@ -16,6 +16,7 @@ use App\Filters\AuthFilter;
 use App\Filters\StudentFilter;
 use App\Filters\TeacherFilter;
 use App\Filters\AdminFilter;
+use App\Filters\ApiAuthFilter;
 
 class Filters extends BaseConfig
 {
@@ -42,10 +43,13 @@ class Filters extends BaseConfig
         'secureheaders' => SecureHeaders::class,
 
         // Custom RBAC filters
-        'auth'    => AuthFilter::class,
-        'student' => StudentFilter::class,
-        'teacher' => TeacherFilter::class,
-        'admin'   => AdminFilter::class,
+        'auth'     => AuthFilter::class,
+        'student'  => StudentFilter::class,
+        'teacher'  => TeacherFilter::class,
+        'admin'    => AdminFilter::class,
+
+        // API Bearer-token filter
+        'api_auth' => ApiAuthFilter::class,
     ];
 
     public array $required = [
